@@ -1,0 +1,13 @@
+identity:
+  name: list_channels
+  author: schedurly
+  label:
+    en_US: List channels
+description:
+  human:
+    en_US: List your connected social accounts and their channel IDs.
+  llm: List the user's connected social accounts in Schedurly. Returns channel IDs, platform, name and connection status. Call this first to get channel IDs.
+parameters: []
+extra:
+  python:
+    source: tools/list_channels.py

@@ -1,0 +1,23 @@
+# Development files that must not ship in the .difypkg
+tests/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.log
+.env
+.env.*
+.idea/
+.vscode/
+.git/
+.gitignore
+.github/
+.DS_Store
+Thumbs.db
+*.difypkg
+submission/

@@ -1,0 +1,22 @@
+identity:
+  name: get_channel_options
+  author: schedurly
+  label:
+    en_US: Get channel options
+description:
+  human:
+    en_US: Read the publishing options and required settings for a channel.
+  llm: Get current publishing options and required settings for one channel. Call it before creating a draft or scheduling. Show the user any privacy, audience, consent or disclosure choices; never choose them on the user's behalf.
+parameters:
+- name: channel_id
+  type: string
+  required: true
+  label:
+    en_US: Channel ID
+  human_description:
+    en_US: The Schedurly ID of a connected channel.
+  llm_description: The 24-character channel ID returned by List channels.
+  form: llm
+extra:
+  python:
+    source: tools/get_channel_options.py

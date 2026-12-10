@@ -1,0 +1,34 @@
+identity:
+  name: list_posts
+  author: schedurly
+  label:
+    en_US: List posts
+description:
+  human:
+    en_US: List drafts, scheduled posts and completed posts.
+  llm: List the user's drafts, scheduled posts and completed posts with their statuses, newest first. Use nextCursor as before to load more.
+parameters:
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Limit
+  human_description:
+    en_US: How many items to return, from 1 to 100.
+  llm_description: Number of items to return, 1 to 100. Defaults to 25.
+  form: llm
+  default: 25
+  min: 1
+  max: 100
+- name: before
+  type: string
+  required: false
+  label:
+    en_US: Before cursor
+  human_description:
+    en_US: Load the next page by passing the nextCursor from the previous result.
+  llm_description: Pass the nextCursor value from the previous page to load older items. Leave empty for the first page.
+  form: llm
+extra:
+  python:
+    source: tools/list_posts.py

@@ -1,0 +1,85 @@
+identity:
+  name: schedule_post
+  author: schedurly
+  label:
+    en_US: Schedule post
+description:
+  human:
+    en_US: Schedule a post to publish at a set time. Only schedule after the user approved the exact post, time and channels.
+  llm: Schedule a post for publication. Only schedule after the user approved the exact post, time and channels. Show the user the final text, channels, time and any platform settings first, and call this only after they approve. Do not choose privacy, audience or consent settings for the user. Each new post needs a new request; reuse the idempotency key only to retry a timed-out request.
+parameters:
+- name: content
+  type: string
+  required: true
+  label:
+    en_US: Content
+  human_description:
+    en_US: The post text.
+  llm_description: The exact post text. Write it natively for the target network.
+  form: llm
+- name: channel_ids
+  type: string
+  required: true
+  label:
+    en_US: Channel IDs
+  human_description:
+    en_US: Comma-separated Schedurly channel IDs.
+  llm_description: Comma-separated channel IDs from List channels, at most 30. Each ID once.
+  form: llm
+- name: schedule_date
+  type: string
+  required: true
+  label:
+    en_US: Schedule date
+  human_description:
+    en_US: When to publish, as an ISO 8601 date and time with a timezone, for example 2026-12-14T09:00:00-05:00.
+  llm_description: The approved publish time as ISO 8601 with a timezone offset, for example 2026-12-14T09:00:00-05:00.
+  form: llm
+- name: media_id
+  type: string
+  required: false
+  label:
+    en_US: Media ID
+  human_description:
+    en_US: An image or video from your Schedurly media library.
+  llm_description: Optional media ID from List media. Required by channels that only accept media posts.
+  form: llm
+- name: draft_id
+  type: string
+  required: false
+  label:
+    en_US: Draft ID
+  human_description:
+    en_US: Schedule an existing draft in place.
+  llm_description: Optional ID of an existing draft to schedule in place. Include all of the draft's content and settings.
+  form: llm
+- name: per_platform
+  type: string
+  required: false
+  label:
+    en_US: Platform settings
+  human_description:
+    en_US: JSON object of YouTube, TikTok, Instagram and Pinterest settings, keyed by platform name.
+  llm_description: Optional JSON object keyed by platform name (youtube, tiktok, instagram, pinterest) with the settings that Get channel options lists as required. Use only values the user chose.
+  form: llm
+- name: social_settings
+  type: string
+  required: false
+  label:
+    en_US: Channel settings
+  human_description:
+    en_US: JSON object of other channel settings, keyed by channel ID.
+  llm_description: Optional JSON object keyed by channel ID with settings for other channels, such as a destination from Get channel options.
+  form: llm
+- name: idempotency_key
+  type: string
+  required: false
+  label:
+    en_US: Idempotency key
+  human_description:
+    en_US: Leave empty for a new post. Reuse the earlier key only to retry a request that timed out.
+  llm_description: Leave empty for every new post. Only when retrying a request that timed out, pass the same key and the same values again.
+  form: llm
+extra:
+  python:
+    source: tools/schedule_post.py

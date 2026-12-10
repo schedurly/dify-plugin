@@ -1,0 +1,34 @@
+identity:
+  name: list_media
+  author: schedurly
+  label:
+    en_US: List media
+description:
+  human:
+    en_US: List images and videos in your Schedurly media library.
+  llm: List images and videos already uploaded to the user's Schedurly media library. Use a returned ID as media_id when creating a draft or scheduling.
+parameters:
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Limit
+  human_description:
+    en_US: How many items to return, from 1 to 100.
+  llm_description: Number of items to return, 1 to 100. Defaults to 25.
+  form: llm
+  default: 25
+  min: 1
+  max: 100
+- name: before
+  type: string
+  required: false
+  label:
+    en_US: Before cursor
+  human_description:
+    en_US: Load the next page by passing the nextCursor from the previous result.
+  llm_description: Pass the nextCursor value from the previous page to load older items. Leave empty for the first page.
+  form: llm
+extra:
+  python:
+    source: tools/list_media.py

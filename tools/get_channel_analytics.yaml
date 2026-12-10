@@ -1,0 +1,42 @@
+identity:
+  name: get_channel_analytics
+  author: schedurly
+  label:
+    en_US: Get channel analytics
+description:
+  human:
+    en_US: Read a channel's performance over 7, 30 or 90 days.
+  llm: Read actual performance for one channel over 7, 30 or 90 days. Report only the numbers returned. A platform may return no data.
+parameters:
+- name: channel_id
+  type: string
+  required: true
+  label:
+    en_US: Channel ID
+  human_description:
+    en_US: The Schedurly ID of a connected channel.
+  llm_description: The 24-character channel ID returned by List channels.
+  form: llm
+- name: range
+  type: select
+  required: false
+  label:
+    en_US: Range
+  human_description:
+    en_US: How many days to cover.
+  llm_description: 'Number of days: 7, 30 or 90. Defaults to 30.'
+  form: llm
+  default: '30'
+  options:
+  - value: '7'
+    label:
+      en_US: 7 days
+  - value: '30'
+    label:
+      en_US: 30 days
+  - value: '90'
+    label:
+      en_US: 90 days
+extra:
+  python:
+    source: tools/get_channel_analytics.py

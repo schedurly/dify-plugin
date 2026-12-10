@@ -1,0 +1,22 @@
+identity:
+  name: get_post
+  author: schedurly
+  label:
+    en_US: Get post
+description:
+  human:
+    en_US: Read a post's status and publishing results.
+  llm: Get one post's status, schedule and publishing results, including links to published posts when available.
+parameters:
+- name: post_id
+  type: string
+  required: true
+  label:
+    en_US: Post ID
+  human_description:
+    en_US: The Schedurly ID of the post.
+  llm_description: The 24-character post ID returned when the post was created or by List posts.
+  form: llm
+extra:
+  python:
+    source: tools/get_post.py

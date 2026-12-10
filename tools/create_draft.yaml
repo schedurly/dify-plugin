@@ -1,0 +1,76 @@
+identity:
+  name: create_draft
+  author: schedurly
+  label:
+    en_US: Create draft
+description:
+  human:
+    en_US: Save a post as a draft in Schedurly without scheduling it.
+  llm: Save a post as a draft in Schedurly. Nothing is published. Use this to prepare posts for the user to review. Returns the post with its ID.
+parameters:
+- name: content
+  type: string
+  required: true
+  label:
+    en_US: Content
+  human_description:
+    en_US: The post text.
+  llm_description: The exact post text. Write it natively for the target network.
+  form: llm
+- name: channel_ids
+  type: string
+  required: true
+  label:
+    en_US: Channel IDs
+  human_description:
+    en_US: Comma-separated Schedurly channel IDs.
+  llm_description: Comma-separated channel IDs from List channels, at most 30. Each ID once.
+  form: llm
+- name: media_id
+  type: string
+  required: false
+  label:
+    en_US: Media ID
+  human_description:
+    en_US: An image or video from your Schedurly media library.
+  llm_description: Optional media ID from List media. Required by channels that only accept media posts.
+  form: llm
+- name: draft_id
+  type: string
+  required: false
+  label:
+    en_US: Draft ID
+  human_description:
+    en_US: Update an existing draft in place.
+  llm_description: Optional ID of an existing draft to update. Include all of its content and settings.
+  form: llm
+- name: per_platform
+  type: string
+  required: false
+  label:
+    en_US: Platform settings
+  human_description:
+    en_US: JSON object of YouTube, TikTok, Instagram and Pinterest settings, keyed by platform name.
+  llm_description: Optional JSON object keyed by platform name (youtube, tiktok, instagram, pinterest) with the settings that Get channel options lists as required. Use only values the user chose.
+  form: llm
+- name: social_settings
+  type: string
+  required: false
+  label:
+    en_US: Channel settings
+  human_description:
+    en_US: JSON object of other channel settings, keyed by channel ID.
+  llm_description: Optional JSON object keyed by channel ID with settings for other channels, such as a destination from Get channel options.
+  form: llm
+- name: idempotency_key
+  type: string
+  required: false
+  label:
+    en_US: Idempotency key
+  human_description:
+    en_US: Leave empty for a new post. Reuse the earlier key only to retry a request that timed out.
+  llm_description: Leave empty for every new post. Only when retrying a request that timed out, pass the same key and the same values again.
+  form: llm
+extra:
+  python:
+    source: tools/create_draft.py

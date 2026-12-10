@@ -1,0 +1,22 @@
+identity:
+  name: cancel_post
+  author: schedurly
+  label:
+    en_US: Cancel post
+description:
+  human:
+    en_US: Cancel a draft or scheduled post before publishing starts.
+  llm: Cancel a draft or scheduled post before publishing starts. It does not delete a post already published on a social network. Confirm with the user before cancelling.
+parameters:
+- name: post_id
+  type: string
+  required: true
+  label:
+    en_US: Post ID
+  human_description:
+    en_US: The Schedurly ID of the post.
+  llm_description: The 24-character post ID returned when the post was created or by List posts.
+  form: llm
+extra:
+  python:
+    source: tools/cancel_post.py

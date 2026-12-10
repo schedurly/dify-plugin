@@ -1,0 +1,18 @@
+[project]
+name = "schedurly"
+version = "0.1.0"
+description = "The social media scheduler built for AI agents. Your agent writes, schedules and measures posts."
+requires-python = ">=3.12"
+dependencies = [
+    "dify-plugin>=0.9.0,<0.10.0",
+    "requests>=2.32.0,<3.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0,<10.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
